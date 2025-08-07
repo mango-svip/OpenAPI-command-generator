@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenAPI命令生成器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>OpenAPI命令生成器</h1>
+        
+        <div class="input-section">
+            <h2>导入OpenAPI规范</h2>
+            <div class="import-options">
+                <div class="option">
+                    <label for="openapi-url">从URL导入:</label>
+                    <input type="text" id="openapi-url" placeholder="输入OpenAPI规范URL">
+                    <button id="load-url">加载</button>
+                </div>
+                <div class="option">
+                    <label for="openapi-file">从文件导入:</label>
+                    <input type="file" id="openapi-file">
+                </div>
+                <div class="option">
+                    <label for="openapi-text">粘贴OpenAPI规范:</label>
+                    <textarea id="openapi-text" placeholder="粘贴OpenAPI JSON或YAML内容"></textarea>
+                    <button id="parse-text">解析</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="api-selection" class="hidden">
+            <h2>选择API端点</h2>
+            <div class="base-url-section">
+                <label for="base-url">基础URL (可选):</label>
+                <input type="text" id="base-url" placeholder="覆盖OpenAPI规范中的服务器URL">
+            </div>
+            <div class="endpoint-selector">
+                <select id="endpoint-select">
+                    <option value="">-- 选择端点 --</option>
+                </select>
+            </div>
+            
+            <div id="endpoint-details" class="hidden">
+                <h3 id="endpoint-title"></h3>
+                <p id="endpoint-description"></p>
+                
+                <div class="params-section">
+                    <h4>参数</h4>
+                    <div id="params-container"></div>
+                </div>
+                
+                <div class="headers-section">
+                    <h4>请求头</h4>
+                    <div id="headers-container">
+                        <div class="header-row">
+                            <input type="text" placeholder="名称" class="header-name">
+                            <input type="text" placeholder="值" class="header-value">
+                            <button class="remove-header">删除</button>
+                        </div>
+                    </div>
+                    <button id="add-header">添加请求头</button>
+                </div>
+                
+                <div class="body-section">
+                    <h4>请求体 (用于POST/PUT/PATCH请求)</h4>
+                    <textarea id="request-body" placeholder="请求体 (JSON格式)">{
+  "example": "value",
+  "number": 123,
+  "boolean": true
+}</textarea>
+                </div>
+                
+                <div class="command-section">
+                    <h4>生成命令</h4>
+                    <div class="command-options">
+                        <label>
+                            <input type="radio" name="command-type" value="curl" checked> curl
+                        </label>
+                        <label>
+                            <input type="radio" name="command-type" value="wget"> wget
+                        </label>
+                    </div>
+                    <div class="command-result">
+                        <pre id="command-output"></pre>
+                        <button id="copy-command">复制</button>
+                    </div>
+                    <button id="generate-command">生成命令</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

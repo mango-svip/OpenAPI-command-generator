@@ -1,0 +1,162 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2c3e50;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #3498db;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+}
+
+h3, h4 {
+    margin: 15px 0;
+    color: #2980b9;
+}
+
+.input-section, .params-section, .headers-section, .body-section, .command-section, .base-url-section {
+    background-color: #fff;
+    border-radius: 5px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.base-url-section {
+    margin-bottom: 15px;
+}
+
+.import-options .option {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="text"], input[type="file"], textarea, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #2980b9;
+}
+
+.hidden {
+    display: none;
+}
+
+.param-row, .header-row {
+    display: flex;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+.param-row input, .header-row input {
+    flex: 1;
+    margin-right: 10px;
+}
+
+.remove-header {
+    background-color: #e74c3c;
+}
+
+.remove-header:hover {
+    background-color: #c0392b;
+}
+
+.command-options {
+    margin-bottom: 15px;
+}
+
+.command-options label {
+    display: inline-block;
+    margin-right: 20px;
+}
+
+.command-result {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+pre {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    padding: 15px;
+    border-radius: 4px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+#copy-command {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    padding: 5px 10px;
+    font-size: 12px;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+#copy-command:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+#endpoint-description {
+    margin-bottom: 15px;
+    font-style: italic;
+    color: #7f8c8d;
+}
+
+.required-field {
+    color: #e74c3c;
+    margin-left: 5px;
+}
+
+.param-description {
+    font-size: 0.9em;
+    color: #7f8c8d;
+    margin-top: 5px;
+}
